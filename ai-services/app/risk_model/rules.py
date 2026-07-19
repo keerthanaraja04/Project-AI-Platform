@@ -1,0 +1,52 @@
+DOMAIN_RISK_BASE = {
+    "Food Platform": 0.50,
+    "E-commerce": 0.50,
+    "FinTech": 0.75,
+    "Healthcare": 0.85,
+    "Education": 0.40,
+    "SaaS": 0.55,
+    "Logistics": 0.60,
+    "Real Estate": 0.55,
+    "Social Media": 0.50,
+    "Gaming": 0.45,
+    "Cybersecurity": 0.90,
+    "Travel & Hospitality": 0.55,
+    "IoT & Smart Systems": 0.70,
+    "HR & Workforce": 0.45,
+}
+
+FEATURE_RISK = {
+    "payment": 0.15,
+    "real-time tracking": 0.10,
+    "ai": 0.20,
+    "analytics": 0.08,
+    "compliance": 0.25,
+    "iot": 0.18,
+    "blockchain": 0.22,
+    "ml": 0.20,
+    "geolocation": 0.07,
+    "streaming": 0.12,
+    "video": 0.12,
+    "search": 0.06,
+    "notification": 0.05,
+    "auth": 0.05,
+    "reporting": 0.06,
+}
+
+# Cost drivers per domain (used by negotiation engine)
+DOMAIN_COST_DRIVERS = {
+    "Food Platform":        ["delivery partner integration", "real-time GPS tracking", "payment gateway"],
+    "E-commerce":           ["payment gateway", "inventory management", "multi-vendor support"],
+    "FinTech":              ["KYC/AML compliance", "fraud detection", "banking API integration"],
+    "Healthcare":           ["HIPAA compliance", "EHR integration", "telemedicine infrastructure"],
+    "Education":            ["video hosting", "live streaming classes", "certification system"],
+    "SaaS":                 ["multi-tenancy", "SSO/OAuth", "analytics engine"],
+    "Logistics":            ["GPS fleet tracking", "route optimization", "third-party courier APIs"],
+    "Real Estate":          ["map/GIS integration", "mortgage calculator", "lead management"],
+    "Social Media":         ["media CDN", "recommendation engine", "moderation tools"],
+    "Gaming":               ["real-time multiplayer server", "game engine", "in-app purchases"],
+    "Cybersecurity":        ["SIEM integration", "threat intel feeds", "pen-test tooling"],
+    "Travel & Hospitality": ["GDS/OTA API", "dynamic pricing", "multi-currency support"],
+    "IoT & Smart Systems":  ["device firmware", "MQTT broker", "edge computing"],
+    "HR & Workforce":       ["payroll engine", "third-party HRMS integration", "compliance reporting"],
+}

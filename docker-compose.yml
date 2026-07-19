@@ -1,0 +1,83 @@
+services:
+  # ─── Backend Services ───────────────────────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: ai-platform-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_SERVICE_URL=http://ai-service:9000
+      - JWT_SECRET=ai_platform_secret_key_2026
+    depends_on:
+      - ai-service
+    volumes:
+      - ./backend:/app
+    networks:
+      - ai-network
+
+  ai-service:
+    build: ./ai-services
+    container_name: ai-platform-ai-service
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./ai-services:/app
+    networks:
+      - ai-network
+
+  # ─── Frontend Portals ───────────────────────────────────────────────────────
+  frontend-customer:
+    build: ./frontend
+    container_name: ai-platform-frontend-customer
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000
+      - REACT_APP_AI_SERVICE_URL=http://localhost:9000
+    depends_on:
+      - backend
+    networks:
+      - ai-network
+
+  frontend-engineer:
+    build: ./frontend-engineer
+    container_name: ai-platform-frontend-engineer
+    ports:
+      - "3001:3001"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000
+      - PORT=3001
+    depends_on:
+      - backend
+    networks:
+      - ai-network
+
+  frontend-admin:
+    build: ./frontend-admin
+    container_name: ai-platform-frontend-admin
+    ports:
+      - "3002:3002"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000
+      - PORT=3002
+    depends_on:
+      - backend
+    networks:
+      - ai-network
+
+  frontend-staff:
+    build: ./frontend-staff
+    container_name: ai-platform-frontend-staff
+    ports:
+      - "3003:3003"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000
+      - PORT=3003
+    depends_on:
+      - backend
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    driver: bridge
